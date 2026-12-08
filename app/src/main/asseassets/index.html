@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Segoe UI', Roboto, sans-serif; }
+  body { background: #000; color: #fff; height: 100vh; overflow: hidden; display: flex; }
+
+  .sidebar {
+    width: 225px;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0 18px;
+    z-index: 10;
+  }
+  .r-badge {
+    width: 34px;
+    height: 34px;
+    margin-left: 20px;
+    background: #f5a623;
+    border-radius: 4px;
+    color: #000;
+    font-weight: 900;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .section-title {
+    margin: 44px 0 14px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e5e5e5;
+  }
+  .game-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px 8px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .game-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 4px;
+    background: #f5a623;
+  }
+  .game-item img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .collapse-btn {
+    width: 26px;
+    height: 24px;
+    margin-left: 20px;
+    border: 1px solid #555;
+    border-radius: 2px;
+    color: #999;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .main {
+    flex: 1;
+    position: relative;
+    background: url('gtav_bg.png') center / cover no-repeat;
+    overflow: hidden;
+  }
+  .topbar {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    z-index: 5;
+  }
+  .tab {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.82);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  }
+  .tab.active { color: #fff; }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffe08a, #d99326);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    padding: 36px 0 0 42px;
+  }
+  .hero {
+    width: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .game-logo {
+    width: 178px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  }
+  .play-btn {
+    width: 206px;
+    height: 46px;
+    background: linear-gradient(180deg, #fafafa 0%, #d8d8d8 100%);
+    color: #111;
+    border: 1px solid #2b2b2b;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  }
+  .play-btn:active { transform: scale(0.97); }
+
+  .news-strip {
+    flex: 1;
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 8px 24px 8px 0;
+    scrollbar-width: none;
+  }
+  .news-strip::-webkit-scrollbar { display: none; }
+  .news-card {
+    width: 198px;
+    height: 256px;
+    flex-shrink: 0;
+    background: #000;
+    border-bottom: 3px solid #fff;
+    padding: 8px 8px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  }
+  .news-card img {
+    width: 100%;
+    height: 182px;
+    object-fit: cover;
+    display: block;
+  }
+  .news-caption {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #f2f2f2;
+    padding: 0 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <div class="r-badge">R</div>
+      <div class="section-title">My library</div>
+      <div class="game-item">
+        <img src="gtav_icon.png" alt="GTA V">
+        <span>Grand Theft Auto V</span>
+      </div>
+    </div>
+    <div class="collapse-btn">&lt;</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="tab active">GAMES</div>
+      <div class="tab">STORE</div>
+      <div class="tab">SETTINGS</div>
+      <div class="avatar"></div>
+    </div>
+
+    <div class="stage">
+      <div class="hero">
+        <img src="gtav_logo.png" class="game-logo" alt="GTA V">
+        <button class="play-btn" onclick="launchGta()">PLAY</button>
+      </div>
+
+      <div class="news-strip">
+        <div class="news-card">
+          <img src="gtav_news.png" alt="News">
+          <div class="news-caption">Grand Theft Auto V: Visit the official site</div>
+        </div>
+        <div class="news-card">
+          <img src="gtav_bg.png" alt="Online">
+          <div class="news-caption">Los Santos: Freemode &amp; Heists</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const gtaPackage = 'com.thegwchr.fuzzy';
+
+  function launchGta() {
+    if (window.AndroidBridge) {
+      AndroidBridge.launchGame(gtaPackage);
+    }
+  }
+</script>
+</body>
+</html>
