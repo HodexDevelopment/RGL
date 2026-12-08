@@ -3,8 +3,9 @@
         <package android:name="com.thegwchr.fuzzy" />
     </queries>
 
-    <application
+        <application
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="Rockstar Games Launcher"
         android:theme="@style/Theme.AppCompat.NoActionBar">
         <activity
