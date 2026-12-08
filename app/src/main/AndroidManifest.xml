@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://android.com">
     <queries>
-        <package android:name="com.thegwchr.fuzzy" />
+        <package android:name="com.thegwchr.СЮДА_ОСТАТОК_ПАКЕТА" />
     </queries>
 
     <application
