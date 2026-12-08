@@ -194,12 +194,32 @@
   }
   .modal-box h3 { font-size: 15px; color: #f5a623; }
   .modal-box p { font-size: 12px; line-height: 1.45; color: #ddd; }
+   .sidebar { width: 176px; padding: 16px 0 14px; }
+  .sidebar-top { display: flex; flex-direction: column; }
+  .r-badge-img { width: 28px; height: 28px; margin-left: 16px; border-radius: 5px; }
+  .section-title { margin: 30px 0 10px 16px; font-size: 11px; color: #cfcfcf; }
+  .game-item { padding: 6px 12px 6px 16px; gap: 9px; font-size: 11px; }
+  .game-item img { width: 20px; height: 20px; }
+  .collapse-btn { width: 22px; height: 20px; margin-left: 16px; font-size: 10px; }
+
+  .topbar { top: 16px; right: 20px; gap: 22px; }
+  .tab { font-size: 11px; }
+  .avatar { width: 24px; height: 24px; }
+
+  .stage { gap: 26px; padding: 26px 0 0 28px; }
+  .hero { width: 162px; }
+  .game-logo { width: 142px; margin-bottom: 10px; }
+  .play-btn { width: 158px; height: 36px; font-size: 12px; border-radius: 4px; }
+  .meta { display: none; }
+
+  .news-strip { gap: 14px; padding-right: 18px; }
+  .news-card { width: 152px; height: 196px; padding: 6px; }
 </style>
 </head>
-<body>
-  <div class="sidebar" id="sidebar">
-    <div>
-      <img src="r_logo.png" class="r-badge-img" alt="R"
+<body>  
+ <div class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <img src="r_logo.png" class="r-badge-img" alt="R">
       <div class="section-title hide-compact">My library</div>
       <div class="game-item" onclick="switchView('games')">
         <img src="gtav_icon.png" alt="GTA V">
