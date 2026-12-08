@@ -15,11 +15,16 @@
     justify-content: space-between;
     padding: 20px 0 18px;
     z-index: 10;
+    transition: width 180ms ease;
+    flex-shrink: 0;
   }
+  .sidebar.compact { width: 68px; }
+  .sidebar.compact .hide-compact { display: none; }
+
   .r-badge {
     width: 34px;
     height: 34px;
-    margin-left: 20px;
+    margin-left: 17px;
     background: #f5a623;
     border-radius: 4px;
     color: #000;
@@ -29,12 +34,7 @@
     align-items: center;
     justify-content: center;
   }
-  .section-title {
-    margin: 44px 0 14px 20px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #e5e5e5;
-  }
+  .section-title { margin: 44px 0 14px 20px; font-size: 12px; font-weight: 600; color: #e5e5e5; }
   .game-item {
     position: relative;
     display: flex;
@@ -45,20 +45,9 @@
     font-weight: 700;
     color: #fff;
   }
-  .game-item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 6px;
-    bottom: 6px;
-    width: 4px;
-    background: #f5a623;
-  }
-  .game-item img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-  }
+  .game-item::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; background: #f5a623; }
+  .game-item img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+
   .collapse-btn {
     width: 26px;
     height: 24px;
@@ -78,23 +67,27 @@
     background: url('gtav_bg.png') center / cover no-repeat;
     overflow: hidden;
   }
+  .main.dim::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.58); z-index: 1; }
+
   .topbar {
     position: absolute;
-    top: 24px;
+    top: 22px;
     right: 26px;
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 26px;
     z-index: 5;
   }
   .tab {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.8px;
-    color: rgba(255, 255, 255, 0.82);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
   }
-  .tab.active { color: #fff; }
+  .tab.active { color: #fff; border-bottom-color: #f5a623; }
   .avatar {
     width: 28px;
     height: 28px;
@@ -103,26 +96,12 @@
     border: 1px solid rgba(255, 255, 255, 0.55);
   }
 
-  .stage {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    gap: 34px;
-    padding: 36px 0 0 42px;
-  }
-  .hero {
-    width: 210px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-  }
-  .game-logo {
-    width: 178px;
-    margin-bottom: 12px;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-  }
+  .view { position: absolute; inset: 0; display: none; z-index: 3; }
+  .view.active { display: flex; }
+
+  .stage { align-items: center; gap: 34px; padding: 36px 0 0 42px; }
+  .hero { width: 210px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .game-logo { width: 178px; margin-bottom: 12px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
   .play-btn {
     width: 206px;
     height: 46px;
@@ -136,91 +115,259 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
   }
   .play-btn:active { transform: scale(0.97); }
-
-  .news-strip {
-    flex: 1;
-    display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    padding: 8px 24px 8px 0;
-    scrollbar-width: none;
+  .play-btn.busy { background: #f5a623; color: #000; }
+  .meta {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #f2f2f2;
+    text-shadow: 0 1px 4px #000;
+    text-align: center;
   }
+
+  .news-strip { flex: 1; display: flex; gap: 18px; overflow-x: auto; padding: 8px 24px 8px 0; scrollbar-width: none; }
   .news-strip::-webkit-scrollbar { display: none; }
   .news-card {
     width: 198px;
     height: 256px;
     flex-shrink: 0;
     background: #000;
-    border-bottom: 3px solid #fff;
-    padding: 8px 8px 12px;
+    padding: 8px;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    align-items: flex-start;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
   }
-  .news-card img {
+  .news-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .news-card--wide img { height: auto; max-height: 100%; object-fit: contain; }
+
+  .panel-wrap { align-items: center; padding: 54px 36px 24px; }
+  .panel {
     width: 100%;
-    height: 182px;
-    object-fit: cover;
-    display: block;
+    max-width: 560px;
+    background: rgba(12, 12, 12, 0.94);
+    border: 1px solid #2e2e2e;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
-  .news-caption {
-    font-size: 11px;
+  .panel h2 { font-size: 15px; letter-spacing: 0.6px; color: #f5a623; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: #ddd; }
+  .pkg-input {
+    flex: 1;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    padding: 8px 10px;
+    font-size: 12px;
+    user-select: text;
+  }
+  .mini-btn {
+    background: #262626;
+    color: #fff;
+    border: 1px solid #4a4a4a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
     font-weight: 700;
-    line-height: 1.3;
-    color: #f2f2f2;
-    padding: 0 4px;
   }
+  .mini-btn.accent { background: #f5a623; color: #000; border-color: #f5a623; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.76);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 30;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 440px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-box h3 { font-size: 15px; color: #f5a623; }
+  .modal-box p { font-size: 12px; line-height: 1.45; color: #ddd; }
 </style>
 </head>
 <body>
-  <div class="sidebar">
+  <div class="sidebar" id="sidebar">
     <div>
       <div class="r-badge">R</div>
-      <div class="section-title">My library</div>
-      <div class="game-item">
+      <div class="section-title hide-compact">My library</div>
+      <div class="game-item" onclick="switchView('games')">
         <img src="gtav_icon.png" alt="GTA V">
-        <span>Grand Theft Auto V</span>
+        <span class="hide-compact">Grand Theft Auto V</span>
       </div>
     </div>
-    <div class="collapse-btn">&lt;</div>
+    <div class="collapse-btn" id="collapseBtn" onclick="toggleSidebar()">&lt;</div>
   </div>
 
-  <div class="main">
+  <div class="main" id="mainArea">
     <div class="topbar">
-      <div class="tab active">GAMES</div>
-      <div class="tab">STORE</div>
-      <div class="tab">SETTINGS</div>
-      <div class="avatar"></div>
+      <div class="tab active" data-view="games" onclick="switchView('games')">GAMES</div>
+      <div class="tab" data-view="store" onclick="switchView('store')">STORE</div>
+      <div class="tab" data-view="settings" onclick="switchView('settings')">SETTINGS</div>
+      <div class="avatar" onclick="openModal('Profile', 'Локальный профиль RGL. Статистика хранится на телефоне.')"></div>
     </div>
 
-    <div class="stage">
+    <div class="view stage active" id="view-games">
       <div class="hero">
         <img src="gtav_logo.png" class="game-logo" alt="GTA V">
-        <button class="play-btn" onclick="launchGta()">PLAY</button>
+        <button class="play-btn" id="playBtn" onclick="launchGta()">PLAY</button>
+        <div class="meta" id="statsLine">0 min • 0 launches</div>
       </div>
 
       <div class="news-strip">
-        <div class="news-card">
+        <div class="news-card" onclick="openModal('Grand Theft Auto V', 'Сюжет и GTA Online: выбери режим уже внутри меню порта.')">
           <img src="gtav_news.png" alt="News">
-          <div class="news-caption">Grand Theft Auto V: Visit the official site</div>
         </div>
-        <div class="news-card">
-          <img src="gtav_bg.png" alt="Online">
-          <div class="news-caption">Los Santos: Freemode &amp; Heists</div>
+        <div class="news-card news-card--wide" onclick="openModal('A Superyacht Life', 'Морские задания и бонусы — карточка из ленты RGL.')">
+          <img src="gtav_news2.png" alt="Superyacht Life">
         </div>
       </div>
+    </div>
+
+    <div class="view panel-wrap" id="view-store">
+      <div class="panel">
+        <h2>CATALOG</h2>
+        <div class="row"><span>Grand Theft Auto V</span><strong>OWNED</strong></div>
+        <div class="row"><span>GTA Online Enhanced Menu</span><span>Внутри порта</span></div>
+        <div class="row"><span>Покупки в лаунчере</span><span>Отключены</span></div>
+      </div>
+    </div>
+
+    <div class="view panel-wrap" id="view-settings">
+      <div class="panel">
+        <h2>SETTINGS</h2>
+        <div class="row">
+          <input class="pkg-input" id="pkgInput" placeholder="com.thegwchr.fuzzy">
+          <button class="mini-btn accent" onclick="savePkg()">SAVE</button>
+        </div>
+        <div class="row">
+          <span>Затемнение фона</span>
+          <button class="mini-btn" id="dimBtn" onclick="toggleDim()">OFF</button>
+        </div>
+        <div class="row">
+          <span id="lastRunText">Последний запуск: —</span>
+          <button class="mini-btn" onclick="resetStats()">RESET</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <button class="mini-btn accent" onclick="closeModal()">OK</button>
     </div>
   </div>
 
 <script>
-  const gtaPackage = 'com.thegwchr.fuzzy';
+  const S = {
+    pkg: 'rgl_pkg',
+    launches: 'rgl_launches',
+    mins: 'rgl_mins',
+    last: 'rgl_last',
+    dim: 'rgl_dim'
+  };
 
-  function launchGta() {
-    if (window.AndroidBridge) {
-      AndroidBridge.launchGame(gtaPackage);
-    }
+  let sessionStart = 0;
+
+  function getPkg() {
+    return localStorage.getItem(S.pkg) || 'com.thegwchr.fuzzy';
   }
-</script>
-</body>
-</html>
+
+  function renderStats() {
+    const mins = Number(localStorage.getItem(S.mins) || 0);
+    const launches = Number(localStorage.getItem(S.launches) || 0);
+    document.getElementById('statsLine').textContent = `${mins} min • ${launches} launches`;
+    document.getElementById('lastRunText').textContent = 'Последний запуск: ' + (localStorage.getItem(S.last) || '—');
+    document.getElementById('pkgInput').value = getPkg();
+  }
+
+  function switchView(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+  }
+
+  function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    sb.classList.toggle('compact');
+    document.getElementById('collapseBtn').textContent = sb.classList.contains('compact') ? '>' : '<';
+  }
+
+  function applyDim() {
+    const on = localStorage.getItem(S.dim) === '1';
+   document.getElementById('mainArea').classList.toggle('dim', on);
+document.getElementById('dimBtn').textContent = on ? 'ON' : 'OFF';
+}
+function toggleDim() {
+localStorage.setItem(S.dim, localStorage.getItem(S.dim) === '1' ? '0' : '1');
+applyDim();
+}
+function savePkg() {
+const val = document.getElementById('pkgInput').value.trim();
+if (!val) return;
+localStorage.setItem(S.pkg, val);
+openModal('Saved', 'Пакет обновлён: ' + val);
+}
+function resetStats() {
+localStorage.setItem(S.mins, '0');
+localStorage.setItem(S.launches, '0');
+localStorage.removeItem(S.last);
+renderStats();
+}
+function openModal(title, body) {
+document.getElementById('modalTitle').textContent = title;
+document.getElementById('modalBody').textContent = body;
+document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+document.getElementById('modal').classList.remove('open');
+}
+function commitSession() {
+if (!sessionStart) return;
+const elapsed = Math.floor((Date.now() - sessionStart) / 60000);
+sessionStart = 0;
+if (elapsed > 0) {
+localStorage.setItem(S.mins, String(Number(localStorage.getItem(S.mins) || 0) + elapsed));
+renderStats();
+}
+}
+document.addEventListener('visibilitychange', () => {
+if (!document.hidden) commitSession();
+});
+window.addEventListener('focus', commitSession);
+function launchGta() {
+const btn = document.getElementById('playBtn');
+const pkg = getPkg();
+localStorage.setItem(S.launches, String(Number(localStorage.getItem(S.launches) || 0) + 1));
+localStorage.setItem(S.last, new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+sessionStart = Date.now();
+renderStats();
+btn.textContent = 'LAUNCHING...';
+btn.classList.add('busy');
+setTimeout(() => {
+btn.textContent = 'PLAY';
+btn.classList.remove('busy');
+}, 1800);
+if (window.AndroidBridge) {
+AndroidBridge.launchGame(pkg);
+}
+}
+applyDim();
+renderStats();
