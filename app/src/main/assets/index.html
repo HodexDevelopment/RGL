@@ -13,12 +13,21 @@
     transition: opacity 240ms ease;
   }
   .splash.hide { opacity: 0; pointer-events: none; }
-  .splash-mark {
-    font-size: 38px; font-weight: 900; font-style: italic;
-    color: transparent; -webkit-text-stroke: 1.5px #6f737c;
-    animation: pulse 800ms ease-in-out infinite alternate;
+  .splash-svg { width: 88px; height: 88px; overflow: visible; }
+  .trace-base {
+    fill: none; stroke: #4b4f58; stroke-width: 2.2;
+    stroke-linejoin: round; stroke-linecap: round;
   }
-  @keyframes pulse { from { opacity: 0.45; } to { opacity: 1; -webkit-text-stroke-color: #fff; } }
+  .trace-run {
+    fill: none; stroke: #fff; stroke-width: 2.4;
+    stroke-linejoin: round; stroke-linecap: round;
+    stroke-dasharray: 42 260;
+    animation: trace 1100ms linear infinite;
+  }
+  @keyframes trace {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -302; }
+  }
 
   .topbar {
     position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 20;
@@ -61,7 +70,6 @@
   .screen { position: fixed; inset: 0; display: none; }
   .screen.active { display: flex; }
 
-  /* GAMES */
   .sidebar {
     width: 176px; background: #000; padding: 62px 0 14px;
     display: flex; flex-direction: column; justify-content: space-between;
@@ -106,31 +114,16 @@
   .news-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .news-card.wide img { height: auto; max-height: 100%; object-fit: contain; }
 
-  /* STORE */
   .store-screen { flex-direction: column; padding-top: 52px; background: #141416; }
-  .subnav {
-    height: 36px; display: grid; grid-template-columns: repeat(3, 1fr);
-    border-bottom: 1px solid #262628; background: #141416;
-  }
-  .subtab {
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: #8c8f96;
-    border-right: 1px solid #222225;
-  }
+  .subnav { height: 36px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #262628; background: #141416; }
+  .subtab { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: #8c8f96; border-right: 1px solid #222225; }
   .subtab:last-child { border-right: none; }
   .subtab.active { color: #fff; background: #1b1c1f; }
-  .titles-drop {
-    display: none; grid-template-columns: repeat(3, 1fr); gap: 10px 18px;
-    padding: 14px 24px; background: #111214; border-bottom: 1px solid #262628;
-    font-size: 11px; color: #9a9da4;
-  }
+  .titles-drop { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; padding: 14px 24px; background: #111214; border-bottom: 1px solid #262628; font-size: 11px; color: #9a9da4; }
   .titles-drop.open { display: grid; }
   .titles-drop .owned { color: #fff; font-weight: 700; }
   .store-body { flex: 1; padding: 16px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-  .store-banner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 20px; background: #0a0a0c; border: 1px solid #262628;
-  }
+  .store-banner { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #0a0a0c; border: 1px solid #262628; }
   .store-banner h3 { font-size: 15px; margin-bottom: 4px; }
   .store-banner p { font-size: 11px; color: #9a9da4; }
   .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -138,7 +131,6 @@
   .s-card b { font-size: 12px; }
   .s-card span { font-size: 10px; color: #9a9da4; }
 
-  /* SETTINGS */
   .set-side { width: 176px; background: #18191c; border-right: 1px solid #262628; padding: 70px 0 14px; flex-shrink: 0; }
   .set-head { padding: 0 16px 12px; font-size: 12px; font-weight: 700; color: #fff; }
   .set-nav { position: relative; padding: 8px 16px; font-size: 11px; color: #9a9da4; }
@@ -147,10 +139,7 @@
   .set-body { flex: 1; padding: 68px 28px 20px; background: #141416; overflow-y: auto; }
   .set-pane { display: none; flex-direction: column; }
   .set-pane.active { display: flex; }
-  .set-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 13px 0; border-bottom: 1px solid #262628;
-  }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #262628; }
   .set-row b { display: block; font-size: 12px; margin-bottom: 3px; }
   .set-row small { display: block; font-size: 10px; color: #8f9299; }
 
@@ -158,46 +147,31 @@
   .chk.on { border-color: #f5a623; }
   .chk.on::after { content: ''; position: absolute; inset: 3px; background: #f5a623; }
 
-  .pill {
-    border-radius: 999px; padding: 8px 18px; font-size: 10px; font-weight: 800;
-    letter-spacing: 0.7px; border: 1px solid #44474e; background: transparent; color: #fff; flex-shrink: 0;
-  }
+  .pill { border-radius: 999px; padding: 8px 18px; font-size: 10px; font-weight: 800; letter-spacing: 0.7px; border: 1px solid #44474e; background: transparent; color: #fff; flex-shrink: 0; }
   .pill.white { background: #fff; color: #111; border-color: #fff; }
-  .pkg-in {
-    width: 190px; background: #1a1b1e; border: 1px solid #3c3f46; border-radius: 3px;
-    color: #fff; padding: 7px 9px; font-size: 11px; user-select: text;
-  }
+  .pkg-in { width: 190px; background: #1a1b1e; border: 1px solid #3c3f46; border-radius: 3px; color: #fff; padding: 7px 9px; font-size: 11px; user-select: text; }
 
-  /* MODALS */
-  .modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
-  }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
   .modal.open { display: flex; }
-  .dialog {
-    width: 100%; max-width: 520px; background: #141518; border: 1px solid #2e3036;
-    border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;
-  }
+  .dialog { width: 100%; max-width: 520px; background: #141518; border: 1px solid #2e3036; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
   .dialog h3 { font-size: 18px; font-weight: 500; }
   .dialog p { font-size: 11px; line-height: 1.45; color: #9da0a7; }
   .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
-  .redeem-box {
-    width: 100%; max-width: 540px; background: #18191c; border: 1px solid #2e3036;
-    border-radius: 6px; overflow: hidden; display: flex;
-  }
-  .redeem-art {
-    width: 145px; flex-shrink: 0;
-    background: linear-gradient(155deg, #f5a623 0%, #d93870 52%, #18191c 100%);
-  }
+  .redeem-box { width: 100%; max-width: 540px; background: #18191c; border: 1px solid #2e3036; border-radius: 6px; overflow: hidden; display: flex; }
+  .redeem-art { width: 145px; flex-shrink: 0; background: linear-gradient(155deg, #f5a623 0%, #d93870 52%, #18191c 100%); }
   .redeem-main { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
   .redeem-row { display: flex; gap: 10px; align-items: center; }
 </style>
 </head>
 <body>
-  <div class="splash" id="splash"><div class="splash-mark">R★</div></div>
-
-  <div class="topbar" id="topbar">
+  <div class="splash" id="splash">
+    <svg class="splash-svg" viewBox="0 0 100 100">
+      <path id="rStar" class="trace-base" d="M18 76 L29 22 L56 22 C68 22 73 29 70 40 C68 48 61 52 53 53 L60 64 L66 52 L71 64 L84 64 L73 72 L77 85 L66 77 L55 85 L59 72 L45 55 L36 55 L32 76 Z" />
+      <path class="trace-run" d="M18 76 L29 22 L56 22 C68 22 73 29 70 40 C68 48 61 52 53 53 L60 64 L66 52 L71 64 L84 64 L73 72 L77 85 L66 77 L55 85 L59 72 L45 55 L36 55 L32 76 Z" />
+    </svg>
+  </div>
+    <div class="topbar" id="topbar">
     <div class="top-left">
       <img src="r_logo.png" class="r-logo" alt="R">
       <div class="ver" id="verText">v1.0<br>com.thegwchr.fuzzy</div>
@@ -206,90 +180,251 @@
       <div class="tab active" data-s="games" onclick="go('games')">GAMES</div>
       <div class="tab" data-s="store" onclick="go('store')">STORE</div>
       <div class="tab" data-s="settings" onclick="go('settings')">SETTINGS</div>
-     let scanMode = true;
-const getPkg = () => localStorage.getItem('rgl_pkg') || 'com.thegwchr.fuzzy';
-setTimeout(() => document.getElementById('splash').classList.add('hide'), 850);
-function go(name) {
-document.getElementById('profilePop').classList.remove('open');
-document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.s === name));
-document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-document.getElementById('screen-' + name).classList.add('active');
-document.getElementById('topbar').classList.toggle('solid', name !== 'games');
-document.getElementById('verText').classList.toggle('show', name === 'settings');
-}
-function setTab(name) {
-document.querySelectorAll('.set-nav').forEach(n => n.classList.toggle('active', n.dataset.t === name));
-document.querySelectorAll('.set-pane').forEach(p => p.classList.remove('active'));
-document.getElementById('tab-' + name).classList.add('active');
-}
-function togglePop() { document.getElementById('profilePop').classList.toggle('open'); }
-function toggleSidebar() {
-const sb = document.getElementById('sidebar');
-sb.classList.toggle('compact');
-document.getElementById('colBtn').textContent = sb.classList.contains('compact') ? '>' : '<';
-}
-function toggleTitles(force) {
-const el = document.getElementById('titlesDrop');
-el.classList.toggle('open', typeof force === 'boolean' ? force : !el.classList.contains('open'));
-}
-function applyDim() {
-const on = localStorage.getItem('rgl_dim') === '1';
-document.getElementById('gamesMain').classList.toggle('dim', on);
-document.getElementById('dimChk').classList.toggle('on', on);
-}
-function toggleDim() {
-localStorage.setItem('rgl_dim', localStorage.getItem('rgl_dim') === '1' ? '0' : '1');
-applyDim();
-}
-function renderMeta() {
-document.getElementById('pkgIn').value = getPkg();
-document.getElementById('launchInfo').textContent = 'Launches: ' + (localStorage.getItem('rgl_launches') || '0');
-}
-function savePkg() {
-const v = document.getElementById('pkgIn').value.trim();
-if (!v) return;
-localStorage.setItem('rgl_pkg', v);
-openInfo('Saved', 'Пакет: ' + v);
-}
-function resetLaunches() {
-localStorage.setItem('rgl_launches', '0');
-renderMeta();
-}
-function openScan() {
-scanMode = true;
-document.getElementById('profilePop').classList.remove('open');
-document.getElementById('dlgTitle').textContent = 'Scan For Installations';
-document.getElementById('dlgBody').textContent = 'Попробовать запустить ' + getPkg() + '?';
-document.getElementById('dlgOk').style.display = 'inline-block';
-document.getElementById('scanModal').classList.add('open');
-}
-function openInfo(title, body) {
-scanMode = false;
-document.getElementById('dlgTitle').textContent = title;
-document.getElementById('dlgBody').textContent = body;
-document.getElementById('dlgOk').style.display = 'none';
-document.getElementById('scanModal').classList.add('open');
-      }
-function closeScan() { document.getElementById('scanModal').classList.remove('open'); }
-function confirmScan() { closeScan(); if (scanMode) launchGta(); }
-function openRedeem() {
-document.getElementById('profilePop').classList.remove('open');
-document.getElementById('redeemModal').classList.add('open');
-}
-function closeRedeem() { document.getElementById('redeemModal').classList.remove('open'); }
-function checkCode() {
-const v = document.getElementById('codeIn').value.trim();
-document.getElementById('codeMsg').textContent = v ? 'Проверка не подключена к серверу.' : 'Введи код.';
-}
-function launchGta() {
-const btn = document.getElementById('playBtn');
-const next = Number(localStorage.getItem('rgl_launches') || 0) + 1;
-localStorage.setItem('rgl_launches', String(next));
-renderMeta();
-btn.textContent = 'LAUNCHING...';
-btn.classList.add('busy');
-setTimeout(() => { btn.textContent = 'PLAY'; btn.classList.remove('busy'); }, 1500);
-if (window.AndroidBridge) AndroidBridge.launchGame(getPkg());
-}
-applyDim();
-renderMeta();
+      <div class="avatar" onclick="togglePop()"></div>
+    </div>
+  </div>
+
+  <div class="profile-pop" id="profilePop">
+    <div class="pop-head">PLAYER</div>
+    <button class="pop-btn" onclick="openRedeem()">REDEEM CODE</button>
+    <button class="pop-btn" onclick="go('settings'); setTab('account')">MANAGE ACCOUNT</button>
+    <button class="pop-btn" onclick="openScan()">SUPPORT</button>
+    <button class="pop-btn" onclick="togglePop()">SIGN OUT</button>
+  </div>
+
+  <div class="screen active" id="screen-games">
+    <div class="sidebar" id="sidebar">
+      <div>
+        <div class="lib-title hide-c">My library</div>
+        <div class="lib-item">
+          <img src="gtav_icon.png" alt="GTA V">
+          <span class="hide-c">Grand Theft Auto V</span>
+        </div>
+      </div>
+      <div class="collapse-btn" id="colBtn" onclick="toggleSidebar()">&lt;</div>
+    </div>
+
+    <div class="games-main" id="gamesMain">
+      <div class="hero">
+        <img src="gtav_logo.png" class="game-logo" alt="GTA V">
+        <button class="play-btn" id="playBtn" onclick="launchGta()">PLAY</button>
+      </div>
+
+      <div class="news-strip">
+        <div class="news-card" onclick="openInfo('Grand Theft Auto V', 'Сюжет и онлайн выбираются внутри меню порта.')">
+          <img src="gtav_news.png" alt="News">
+        </div>
+        <div class="news-card wide" onclick="openInfo('A Superyacht Life', 'Карточка ленты RGL.')">
+          <img src="gtav_news2.png" alt="News 2">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen store-screen" id="screen-store">
+    <div class="subnav">
+      <div class="subtab active" onclick="toggleTitles(false)">FEATURED</div>
+      <div class="subtab" onclick="toggleTitles()">ALL TITLES ▾</div>
+      <div class="subtab" onclick="openRedeem()">REDEEM CODE</div>
+    </div>
+    <div class="titles-drop" id="titlesDrop">
+      <div>Bully: Scholarship Edition</div>
+      <div class="owned" onclick="go('games')">Grand Theft Auto V</div>
+      <div>Grand Theft Auto IV</div>
+      <div>Grand Theft Auto III</div>
+      <div>Grand Theft Auto: San Andreas</div>
+      <div>Grand Theft Auto: Vice City</div>
+    </div>
+    <div class="store-body">
+      <div class="store-banner">
+        <div>
+          <h3>Grand Theft Auto V</h3>
+          <p>Установлен на устройстве как Android-порт. Покупок внутри оболочки нет.</p>
+        </div>
+        <button class="pill white" onclick="go('games')">OPEN</button>
+      </div>
+      <div class="store-grid">
+        <div class="s-card"><b>Story Mode</b><span>Открывается из меню порта</span></div>
+        <div class="s-card"><b>Online Hub</b><span>Зависит от сборки порта</span></div>
+        <div class="s-card"><b>Redeem Code</b><span>Только визуальная проверка</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-settings">
+    <div class="set-side">
+      <div class="set-head">Launcher settings</div>
+      <div class="set-nav active" data-t="general" onclick="setTab('general')">General</div>
+      <div class="set-nav" data-t="account" onclick="setTab('account')">Account information</div>
+      <div class="set-nav" data-t="updates" onclick="setTab('updates')">Updates</div>
+      <div class="set-nav" data-t="legal" onclick="setTab('legal')">Legal</div>
+    </div>
+    <div class="set-body">
+      <div class="set-pane active" id="tab-general">
+        <div class="set-row">
+          <div><b>Dim background art</b><small>Приглушить фон на главном экране</small></div>
+          <div class="chk" id="dimChk" onclick="toggleDim()"></div>
+        </div>
+        <div class="set-row">
+          <div><b>Scan device for supported installs</b><small>Проверить пакет порта перед запуском</small></div>
+          <button class="pill white" onclick="openScan()">SCAN NOW</button>
+        </div>
+      </div>
+
+      <div class="set-pane" id="tab-account">
+        <div class="set-row">
+          <div><b>Android package name</b><small>Должен совпадать с &lt;queries&gt; в манифесте</small></div>
+          <div style="display:flex; gap:8px;">
+            <input class="pkg-in" id="pkgIn">
+            <button class="pill white" onclick="savePkg()">SAVE</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><b id="launchInfo">Launches: 0</b><small>Локальный счётчик нажатий PLAY</small></div>
+          <button class="pill" onclick="resetLaunches()">RESET</button>
+        </div>
+      </div>
+
+      <div class="set-pane" id="tab-updates">
+        <div class="set-row">
+          <div><b>Manual APK builds</b><small>Сборка идёт через GitHub Actions, автообновлений нет</small></div>
+          <button class="pill" onclick="openInfo('Updates', 'Новые версии ставятся вручную через app-debug.apk.')">INFO</button>
+        </div>
+      </div>
+
+      <div class="set-pane" id="tab-legal">
+        <div class="set-row">
+          <div><b>Unofficial shell</b><small>Не связано с Rockstar Games; игры внутри нет</small></div>
+          <button class="pill" onclick="openInfo('Legal', 'Оболочка WebView для запуска установленного пакета.')">VIEW POLICY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="scanModal" onclick="closeScan()">
+    <div class="dialog" onclick="event.stopPropagation()">
+      <h3 id="dlgTitle">Scan For Installations</h3>
+      <p id="dlgBody">Проверить запуск пакета com.thegwchr.fuzzy прямо сейчас?</p>
+      <div class="dialog-actions">
+        <button class="pill" id="dlgOk" onclick="confirmScan()">OK</button>
+        <button class="pill white" onclick="closeScan()">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="redeemModal" onclick="closeRedeem()">
+    <div class="redeem-box" onclick="event.stopPropagation()">
+      <div class="redeem-art"></div>
+      <div class="redeem-main">
+        <h3>Rockstar Activation Code</h3>
+        <div class="redeem-row">
+          <input class="pkg-in" id="codeIn" style="flex:1;" placeholder="XXXX-XXXX-XXXX-XXXX">
+          <button class="pill white" onclick="checkCode()">CHECK</button>
+        </div>
+        <p id="codeMsg">Локальная заглушка — ключи никуда не отправляются.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  let scanMode = true;
+  const getPkg = () => localStorage.getItem('rgl_pkg') || 'com.thegwchr.fuzzy';
+
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), 850);
+
+  function go(name) {
+    document.getElementById('profilePop').classList.remove('open');
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.s === name));
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+    document.getElementById('topbar').classList.toggle('solid', name !== 'games');
+    document.getElementById('verText').classList.toggle('show', name === 'settings');
+  }
+
+  function setTab(name) {
+    document.querySelectorAll('.set-nav').forEach(n => n.classList.toggle('active', n.dataset.t === name));
+    document.querySelectorAll('.set-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  function togglePop() { document.getElementById('profilePop').classList.toggle('open'); }
+  function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    sb.classList.toggle('compact');
+    document.getElementById('colBtn').textContent = sb.classList.contains('compact') ? '>' : '<';
+  }
+  function toggleTitles(force) {
+    const el = document.getElementById('titlesDrop');
+    el.classList.toggle('open', typeof force === 'boolean' ? force : !el.classList.contains('open'));
+  }
+
+  function applyDim() {
+    const on = localStorage.getItem('rgl_dim') === '1';
+    document.getElementById('gamesMain').classList.toggle('dim', on);
+    document.getElementById('dimChk').classList.toggle('on', on);
+  }
+  function toggleDim() {
+    localStorage.setItem('rgl_dim', localStorage.getItem('rgl_dim') === '1' ? '0' : '1');
+    applyDim();
+  }
+
+  function renderMeta() {
+    document.getElementById('pkgIn').value = getPkg();
+    document.getElementById('launchInfo').textContent = 'Launches: ' + (localStorage.getItem('rgl_launches') || '0');
+  }
+  function savePkg() {
+    const v = document.getElementById('pkgIn').value.trim();
+    if (!v) return;
+    localStorage.setItem('rgl_pkg', v);
+    openInfo('Saved', 'Пакет: ' + v);
+  }
+  function resetLaunches() {
+    localStorage.setItem('rgl_launches', '0');
+    renderMeta();
+  }
+
+  function openScan() {
+    scanMode = true;
+    document.getElementById('profilePop').classList.remove('open');
+    document.getElementById('dlgTitle').textContent = 'Scan For Installations';
+    document.getElementById('dlgBody').textContent = 'Попробовать запустить ' + getPkg() + '?';
+    document.getElementById('dlgOk').style.display = 'inline-block';
+    document.getElementById('scanModal').classList.add('open');
+  }
+  function openInfo(title, body) {
+    scanMode = false;
+    document.getElementById('dlgTitle').textContent = title;
+    document.getElementById('dlgBody').textContent = body;
+    document.getElementById('dlgOk').style.display = 'none';
+    document.getElementById('scanModal').classList.add('open');
+  }
+  function closeScan() { document.getElementById('scanModal').classList.remove('open'); }
+  function confirmScan() { closeScan(); if (scanMode) launchGta(); }
+
+  function openRedeem() {
+    document.getElementById('profilePop').classList.remove('open');
+    document.getElementById('redeemModal').classList.add('open');
+  }
+  function closeRedeem() { document.getElementById('redeemModal').classList.remove('open'); }
+  function checkCode() {
+    const v = document.getElementById('codeIn').value.trim();
+    document.getElementById('codeMsg').textContent = v ? 'Проверка не подключена к серверу.' : 'Введи код.';
+  }
+
+  function launchGta() {
+    const btn = document.getElementById('playBtn');
+    const next = Number(localStorage.getItem('rgl_launches') || 0) + 1;
+    localStorage.setItem('rgl_launches', String(next));
+    renderMeta();
+
+    btn.textContent = 'LAUNCHING...';
+    btn.classList.add('busy');
+    setTimeout(() => { btn.textContent = 'PLAY'; btn.classList.remove('busy'); }, 1500);
+
+    if (window.AndroidBridge) AndroidBridge.launchGame(getPkg());
+  }
+
+  applyDim();
+  renderMeta();
+</script>
+</body>
+</html>
