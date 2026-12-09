@@ -5,387 +5,291 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Segoe UI', Roboto, sans-serif; }
-  body { background: #000; color: #fff; height: 100vh; overflow: hidden; display: flex; }
+  body { background: #141416; color: #fff; height: 100vh; overflow: hidden; }
 
-  .sidebar {
-    width: 225px;
-    background: #000;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 20px 0 18px;
-    z-index: 10;
-    transition: width 180ms ease;
-    flex-shrink: 0;
+  .splash {
+    position: fixed; inset: 0; background: #18191c; z-index: 60;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 240ms ease;
   }
-  .sidebar.compact { width: 68px; }
-  .sidebar.compact .hide-compact { display: none; }
-
-  .r-badge-img {
-  width: 34px;
-  height: 34px;
-  margin-left: 17px;
-  border-radius: 6px;
-  object-fit: cover;
-  display: block;
-}
-  .section-title { margin: 44px 0 14px 20px; font-size: 12px; font-weight: 600; color: #e5e5e5; }
-  .game-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 16px 8px 20px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #fff;
+  .splash.hide { opacity: 0; pointer-events: none; }
+  .splash-mark {
+    font-size: 38px; font-weight: 900; font-style: italic;
+    color: transparent; -webkit-text-stroke: 1.5px #6f737c;
+    animation: pulse 800ms ease-in-out infinite alternate;
   }
-  .game-item::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; background: #f5a623; }
-  .game-item img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
-
-  .collapse-btn {
-    width: 26px;
-    height: 24px;
-    margin-left: 20px;
-    border: 1px solid #555;
-    border-radius: 2px;
-    color: #999;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .main {
-    flex: 1;
-    position: relative;
-    background: url('gtav_bg.png') center / cover no-repeat;
-    overflow: hidden;
-  }
-  .main.dim::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.58); z-index: 1; }
+  @keyframes pulse { from { opacity: 0.45; } to { opacity: 1; -webkit-text-stroke-color: #fff; } }
 
   .topbar {
-    position: absolute;
-    top: 22px;
-    right: 26px;
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    z-index: 5;
+    position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px 0 16px; pointer-events: none;
   }
+  .topbar.solid { background: #141416; border-bottom: 1px solid #262628; pointer-events: auto; }
+  .top-left, .top-right { display: flex; align-items: center; gap: 12px; pointer-events: auto; }
+  .r-logo { width: 28px; height: 28px; border-radius: 5px; object-fit: cover; display: block; }
+  .ver { font-size: 9px; line-height: 1.2; color: #7e8187; display: none; }
+  .ver.show { display: block; }
+
+  .top-right { gap: 22px; }
   .tab {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    color: rgba(255, 255, 255, 0.72);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-    padding-bottom: 4px;
-    border-bottom: 2px solid transparent;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.75); text-shadow: 0 1px 4px rgba(0,0,0,0.45);
   }
-  .tab.active { color: #fff; border-bottom-color: #f5a623; }
+  .tab.active { color: #fff; }
   .avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
+    width: 24px; height: 24px; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #ffe08a, #d99326);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255,255,255,0.6);
   }
 
-  .view { position: absolute; inset: 0; display: none; z-index: 3; }
-  .view.active { display: flex; }
+  .profile-pop {
+    position: fixed; top: 48px; right: 16px; width: 196px;
+    background: #fff; color: #161618; border-radius: 4px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+    display: none; flex-direction: column; z-index: 40; overflow: hidden;
+  }
+  .profile-pop.open { display: flex; }
+  .pop-head { padding: 12px; font-size: 11px; font-weight: 800; text-align: center; border-bottom: 1px solid #e6e6e8; letter-spacing: 0.6px; }
+  .pop-btn {
+    background: #fff; color: #1d1d1f; border: none; border-bottom: 1px solid #efefef;
+    padding: 11px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-align: center;
+  }
+  .pop-btn:last-child { border-bottom: none; }
+  .pop-btn:active { background: #f2f2f4; }
 
-  .stage { align-items: center; gap: 34px; padding: 36px 0 0 42px; }
-  .hero { width: 210px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
-  .game-logo { width: 178px; margin-bottom: 12px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
+  .screen { position: fixed; inset: 0; display: none; }
+  .screen.active { display: flex; }
+
+  /* GAMES */
+  .sidebar {
+    width: 176px; background: #000; padding: 62px 0 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    flex-shrink: 0; transition: width 160ms ease;
+  }
+  .sidebar.compact { width: 58px; }
+  .sidebar.compact .hide-c { display: none; }
+  .lib-title { margin: 12px 0 10px 16px; font-size: 11px; font-weight: 600; color: #cfcfcf; }
+  .lib-item {
+    position: relative; display: flex; align-items: center; gap: 9px;
+    padding: 6px 12px 6px 16px; font-size: 11px; font-weight: 700; color: #fff;
+  }
+  .lib-item::before { content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 4px; background: #f5a623; }
+  .lib-item img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+  .collapse-btn {
+    width: 22px; height: 20px; margin-left: 16px; border: 1px solid #555;
+    border-radius: 2px; color: #999; font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .games-main {
+    flex: 1; position: relative; background: url('gtav_bg.png') center / cover no-repeat;
+    display: flex; align-items: center; gap: 26px; padding: 26px 0 0 28px; overflow: hidden;
+  }
+  .games-main.dim::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.48); }
+  .hero { position: relative; z-index: 2; width: 162px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .game-logo { width: 142px; margin-bottom: 10px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
   .play-btn {
-    width: 206px;
-    height: 46px;
+    width: 158px; height: 36px; border-radius: 4px;
     background: linear-gradient(180deg, #fafafa 0%, #d8d8d8 100%);
-    color: #111;
-    border: 1px solid #2b2b2b;
-    border-radius: 5px;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    color: #111; border: 1px solid #2b2b2b; font-size: 12px; font-weight: 800; letter-spacing: 0.7px;
   }
   .play-btn:active { transform: scale(0.97); }
-  .play-btn.busy { background: #f5a623; color: #000; }
-  .meta {
-    margin-top: 10px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #f2f2f2;
-    text-shadow: 0 1px 4px #000;
-    text-align: center;
-  }
+  .play-btn.busy { background: #f5a623; }
 
-  .news-strip { flex: 1; display: flex; gap: 18px; overflow-x: auto; padding: 8px 24px 8px 0; scrollbar-width: none; }
+  .news-strip { position: relative; z-index: 2; flex: 1; display: flex; gap: 14px; overflow-x: auto; padding: 8px 18px 8px 0; scrollbar-width: none; }
   .news-strip::-webkit-scrollbar { display: none; }
   .news-card {
-    width: 198px;
-    height: 256px;
-    flex-shrink: 0;
-    background: #000;
-    padding: 8px;
-    display: flex;
-    align-items: flex-start;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    width: 152px; height: 196px; flex-shrink: 0; background: #000; padding: 6px;
+    display: flex; align-items: flex-start; box-shadow: 0 10px 24px rgba(0,0,0,0.45);
   }
   .news-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .news-card--wide img { height: auto; max-height: 100%; object-fit: contain; }
+  .news-card.wide img { height: auto; max-height: 100%; object-fit: contain; }
 
-  .panel-wrap { align-items: center; padding: 54px 36px 24px; }
-  .panel {
-    width: 100%;
-    max-width: 560px;
-    background: rgba(12, 12, 12, 0.94);
-    border: 1px solid #2e2e2e;
-    border-radius: 6px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  /* STORE */
+  .store-screen { flex-direction: column; padding-top: 52px; background: #141416; }
+  .subnav {
+    height: 36px; display: grid; grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid #262628; background: #141416;
   }
-  .panel h2 { font-size: 15px; letter-spacing: 0.6px; color: #f5a623; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: #ddd; }
-  .pkg-input {
-    flex: 1;
-    background: #1a1a1a;
-    border: 1px solid #444;
-    border-radius: 4px;
-    color: #fff;
-    padding: 8px 10px;
-    font-size: 12px;
-    user-select: text;
+  .subtab {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: #8c8f96;
+    border-right: 1px solid #222225;
   }
-  .mini-btn {
-    background: #262626;
-    color: #fff;
-    border: 1px solid #4a4a4a;
-    border-radius: 4px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 700;
+  .subtab:last-child { border-right: none; }
+  .subtab.active { color: #fff; background: #1b1c1f; }
+  .titles-drop {
+    display: none; grid-template-columns: repeat(3, 1fr); gap: 10px 18px;
+    padding: 14px 24px; background: #111214; border-bottom: 1px solid #262628;
+    font-size: 11px; color: #9a9da4;
   }
-  .mini-btn.accent { background: #f5a623; color: #000; border-color: #f5a623; }
+  .titles-drop.open { display: grid; }
+  .titles-drop .owned { color: #fff; font-weight: 700; }
+  .store-body { flex: 1; padding: 16px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .store-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; background: #0a0a0c; border: 1px solid #262628;
+  }
+  .store-banner h3 { font-size: 15px; margin-bottom: 4px; }
+  .store-banner p { font-size: 11px; color: #9a9da4; }
+  .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .s-card { background: #0c0c0e; border: 1px solid #262628; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .s-card b { font-size: 12px; }
+  .s-card span { font-size: 10px; color: #9a9da4; }
 
+  /* SETTINGS */
+  .set-side { width: 176px; background: #18191c; border-right: 1px solid #262628; padding: 70px 0 14px; flex-shrink: 0; }
+  .set-head { padding: 0 16px 12px; font-size: 12px; font-weight: 700; color: #fff; }
+  .set-nav { position: relative; padding: 8px 16px; font-size: 11px; color: #9a9da4; }
+  .set-nav.active { color: #fff; font-weight: 700; }
+  .set-nav.active::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: #f5a623; }
+  .set-body { flex: 1; padding: 68px 28px 20px; background: #141416; overflow-y: auto; }
+  .set-pane { display: none; flex-direction: column; }
+  .set-pane.active { display: flex; }
+  .set-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 13px 0; border-bottom: 1px solid #262628;
+  }
+  .set-row b { display: block; font-size: 12px; margin-bottom: 3px; }
+  .set-row small { display: block; font-size: 10px; color: #8f9299; }
+
+  .chk { width: 18px; height: 18px; border: 1px solid #666; background: transparent; flex-shrink: 0; position: relative; }
+  .chk.on { border-color: #f5a623; }
+  .chk.on::after { content: ''; position: absolute; inset: 3px; background: #f5a623; }
+
+  .pill {
+    border-radius: 999px; padding: 8px 18px; font-size: 10px; font-weight: 800;
+    letter-spacing: 0.7px; border: 1px solid #44474e; background: transparent; color: #fff; flex-shrink: 0;
+  }
+  .pill.white { background: #fff; color: #111; border-color: #fff; }
+  .pkg-in {
+    width: 190px; background: #1a1b1e; border: 1px solid #3c3f46; border-radius: 3px;
+    color: #fff; padding: 7px 9px; font-size: 11px; user-select: text;
+  }
+
+  /* MODALS */
   .modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.76);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 30;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
   }
   .modal.open { display: flex; }
-  .modal-box {
-    width: 100%;
-    max-width: 440px;
-    background: #111;
-    border: 1px solid #333;
-    border-radius: 6px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  .dialog {
+    width: 100%; max-width: 520px; background: #141518; border: 1px solid #2e3036;
+    border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;
   }
-  .modal-box h3 { font-size: 15px; color: #f5a623; }
-  .modal-box p { font-size: 12px; line-height: 1.45; color: #ddd; }
-   .sidebar { width: 176px; padding: 16px 0 14px; }
-  .sidebar-top { display: flex; flex-direction: column; }
-  .r-badge-img { width: 28px; height: 28px; margin-left: 16px; border-radius: 5px; }
-  .section-title { margin: 30px 0 10px 16px; font-size: 11px; color: #cfcfcf; }
-  .game-item { padding: 6px 12px 6px 16px; gap: 9px; font-size: 11px; }
-  .game-item img { width: 20px; height: 20px; }
-  .collapse-btn { width: 22px; height: 20px; margin-left: 16px; font-size: 10px; }
+  .dialog h3 { font-size: 18px; font-weight: 500; }
+  .dialog p { font-size: 11px; line-height: 1.45; color: #9da0a7; }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
-  .topbar { top: 16px; right: 20px; gap: 22px; }
-  .tab { font-size: 11px; }
-  .avatar { width: 24px; height: 24px; }
-
-  .stage { gap: 26px; padding: 26px 0 0 28px; }
-  .hero { width: 162px; }
-  .game-logo { width: 142px; margin-bottom: 10px; }
-  .play-btn { width: 158px; height: 36px; font-size: 12px; border-radius: 4px; }
-  .meta { display: none; }
-
-  .news-strip { gap: 14px; padding-right: 18px; }
-  .news-card { width: 152px; height: 196px; padding: 6px; }
+  .redeem-box {
+    width: 100%; max-width: 540px; background: #18191c; border: 1px solid #2e3036;
+    border-radius: 6px; overflow: hidden; display: flex;
+  }
+  .redeem-art {
+    width: 145px; flex-shrink: 0;
+    background: linear-gradient(155deg, #f5a623 0%, #d93870 52%, #18191c 100%);
+  }
+  .redeem-main { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .redeem-row { display: flex; gap: 10px; align-items: center; }
 </style>
 </head>
-<body>  
- <div class="sidebar" id="sidebar">
-    <div class="sidebar-top">
-      <img src="r_logo.png" class="r-badge-img" alt="R">
-      <div class="section-title hide-compact">My library</div>
-      <div class="game-item" onclick="switchView('games')">
-        <img src="gtav_icon.png" alt="GTA V">
-        <span class="hide-compact">Grand Theft Auto V</span>
-      </div>
+<body>
+  <div class="splash" id="splash"><div class="splash-mark">R★</div></div>
+
+  <div class="topbar" id="topbar">
+    <div class="top-left">
+      <img src="r_logo.png" class="r-logo" alt="R">
+      <div class="ver" id="verText">v1.0<br>com.thegwchr.fuzzy</div>
     </div>
-    <div class="collapse-btn" id="collapseBtn" onclick="toggleSidebar()">&lt;</div>
-  </div>
-
-  <div class="main" id="mainArea">
-    <div class="topbar">
-      <div class="tab active" data-view="games" onclick="switchView('games')">GAMES</div>
-      <div class="tab" data-view="store" onclick="switchView('store')">STORE</div>
-      <div class="tab" data-view="settings" onclick="switchView('settings')">SETTINGS</div>
-      <div class="avatar" onclick="openModal('Profile', 'Локальный профиль RGL. Статистика хранится на телефоне.')"></div>
-    </div>
-
-    <div class="view stage active" id="view-games">
-      <div class="hero">
-        <img src="gtav_logo.png" class="game-logo" alt="GTA V">
-        <button class="play-btn" id="playBtn" onclick="launchGta()">PLAY</button>
-        <div class="meta" id="statsLine">0 min • 0 launches</div>
-      </div>
-
-      <div class="news-strip">
-        <div class="news-card" onclick="openModal('Grand Theft Auto V', 'Сюжет и GTA Online: выбери режим уже внутри меню порта.')">
-          <img src="gtav_news.png" alt="News">
-        </div>
-        <div class="news-card news-card--wide" onclick="openModal('A Superyacht Life', 'Морские задания и бонусы — карточка из ленты RGL.')">
-          <img src="gtav_news2.png" alt="Superyacht Life">
-        </div>
-      </div>
-    </div>
-
-    <div class="view panel-wrap" id="view-store">
-      <div class="panel">
-        <h2>CATALOG</h2>
-        <div class="row"><span>Grand Theft Auto V</span><strong>OWNED</strong></div>
-        <div class="row"><span>GTA Online Enhanced Menu</span><span>Внутри порта</span></div>
-        <div class="row"><span>Покупки в лаунчере</span><span>Отключены</span></div>
-      </div>
-    </div>
-
-    <div class="view panel-wrap" id="view-settings">
-      <div class="panel">
-        <h2>SETTINGS</h2>
-        <div class="row">
-          <input class="pkg-input" id="pkgInput" placeholder="com.thegwchr.fuzzy">
-          <button class="mini-btn accent" onclick="savePkg()">SAVE</button>
-        </div>
-        <div class="row">
-          <span>Затемнение фона</span>
-          <button class="mini-btn" id="dimBtn" onclick="toggleDim()">OFF</button>
-        </div>
-        <div class="row">
-          <span id="lastRunText">Последний запуск: —</span>
-          <button class="mini-btn" onclick="resetStats()">RESET</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="modal" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 id="modalTitle"></h3>
-      <p id="modalBody"></p>
-      <button class="mini-btn accent" onclick="closeModal()">OK</button>
-    </div>
-  </div>
-
-<script>
-  const S = {
-    pkg: 'rgl_pkg',
-    launches: 'rgl_launches',
-    mins: 'rgl_mins',
-    last: 'rgl_last',
-    dim: 'rgl_dim'
-  };
-
-  let sessionStart = 0;
-
-  function getPkg() {
-    return localStorage.getItem(S.pkg) || 'com.thegwchr.fuzzy';
-  }
-
-  function renderStats() {
-    const mins = Number(localStorage.getItem(S.mins) || 0);
-    const launches = Number(localStorage.getItem(S.launches) || 0);
-    document.getElementById('statsLine').textContent = `${mins} min • ${launches} launches`;
-    document.getElementById('lastRunText').textContent = 'Последний запуск: ' + (localStorage.getItem(S.last) || '—');
-    document.getElementById('pkgInput').value = getPkg();
-  }
-
-  function switchView(name) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.getElementById('view-' + name).classList.add('active');
-  }
-
-  function toggleSidebar() {
-    const sb = document.getElementById('sidebar');
-    sb.classList.toggle('compact');
-    document.getElementById('collapseBtn').textContent = sb.classList.contains('compact') ? '>' : '<';
-  }
-
-  function applyDim() {
-    const on = localStorage.getItem(S.dim) === '1';
-   document.getElementById('mainArea').classList.toggle('dim', on);
-document.getElementById('dimBtn').textContent = on ? 'ON' : 'OFF';
+    <div class="top-right">
+      <div class="tab active" data-s="games" onclick="go('games')">GAMES</div>
+      <div class="tab" data-s="store" onclick="go('store')">STORE</div>
+      <div class="tab" data-s="settings" onclick="go('settings')">SETTINGS</div>
+     let scanMode = true;
+const getPkg = () => localStorage.getItem('rgl_pkg') || 'com.thegwchr.fuzzy';
+setTimeout(() => document.getElementById('splash').classList.add('hide'), 850);
+function go(name) {
+document.getElementById('profilePop').classList.remove('open');
+document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.s === name));
+document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+document.getElementById('screen-' + name).classList.add('active');
+document.getElementById('topbar').classList.toggle('solid', name !== 'games');
+document.getElementById('verText').classList.toggle('show', name === 'settings');
+}
+function setTab(name) {
+document.querySelectorAll('.set-nav').forEach(n => n.classList.toggle('active', n.dataset.t === name));
+document.querySelectorAll('.set-pane').forEach(p => p.classList.remove('active'));
+document.getElementById('tab-' + name).classList.add('active');
+}
+function togglePop() { document.getElementById('profilePop').classList.toggle('open'); }
+function toggleSidebar() {
+const sb = document.getElementById('sidebar');
+sb.classList.toggle('compact');
+document.getElementById('colBtn').textContent = sb.classList.contains('compact') ? '>' : '<';
+}
+function toggleTitles(force) {
+const el = document.getElementById('titlesDrop');
+el.classList.toggle('open', typeof force === 'boolean' ? force : !el.classList.contains('open'));
+}
+function applyDim() {
+const on = localStorage.getItem('rgl_dim') === '1';
+document.getElementById('gamesMain').classList.toggle('dim', on);
+document.getElementById('dimChk').classList.toggle('on', on);
 }
 function toggleDim() {
-localStorage.setItem(S.dim, localStorage.getItem(S.dim) === '1' ? '0' : '1');
+localStorage.setItem('rgl_dim', localStorage.getItem('rgl_dim') === '1' ? '0' : '1');
 applyDim();
+}
+function renderMeta() {
+document.getElementById('pkgIn').value = getPkg();
+document.getElementById('launchInfo').textContent = 'Launches: ' + (localStorage.getItem('rgl_launches') || '0');
 }
 function savePkg() {
-const val = document.getElementById('pkgInput').value.trim();
-if (!val) return;
-localStorage.setItem(S.pkg, val);
-openModal('Saved', 'Пакет обновлён: ' + val);
+const v = document.getElementById('pkgIn').value.trim();
+if (!v) return;
+localStorage.setItem('rgl_pkg', v);
+openInfo('Saved', 'Пакет: ' + v);
 }
-function resetStats() {
-localStorage.setItem(S.mins, '0');
-localStorage.setItem(S.launches, '0');
-localStorage.removeItem(S.last);
-renderStats();
+function resetLaunches() {
+localStorage.setItem('rgl_launches', '0');
+renderMeta();
 }
-function openModal(title, body) {
-document.getElementById('modalTitle').textContent = title;
-document.getElementById('modalBody').textContent = body;
-document.getElementById('modal').classList.add('open');
+function openScan() {
+scanMode = true;
+document.getElementById('profilePop').classList.remove('open');
+document.getElementById('dlgTitle').textContent = 'Scan For Installations';
+document.getElementById('dlgBody').textContent = 'Попробовать запустить ' + getPkg() + '?';
+document.getElementById('dlgOk').style.display = 'inline-block';
+document.getElementById('scanModal').classList.add('open');
 }
-function closeModal() {
-document.getElementById('modal').classList.remove('open');
+function openInfo(title, body) {
+scanMode = false;
+document.getElementById('dlgTitle').textContent = title;
+document.getElementById('dlgBody').textContent = body;
+document.getElementById('dlgOk').style.display = 'none';
+document.getElementById('scanModal').classList.add('open');
+      }
+function closeScan() { document.getElementById('scanModal').classList.remove('open'); }
+function confirmScan() { closeScan(); if (scanMode) launchGta(); }
+function openRedeem() {
+document.getElementById('profilePop').classList.remove('open');
+document.getElementById('redeemModal').classList.add('open');
 }
-function commitSession() {
-if (!sessionStart) return;
-const elapsed = Math.floor((Date.now() - sessionStart) / 60000);
-sessionStart = 0;
-if (elapsed > 0) {
-localStorage.setItem(S.mins, String(Number(localStorage.getItem(S.mins) || 0) + elapsed));
-renderStats();
+function closeRedeem() { document.getElementById('redeemModal').classList.remove('open'); }
+function checkCode() {
+const v = document.getElementById('codeIn').value.trim();
+document.getElementById('codeMsg').textContent = v ? 'Проверка не подключена к серверу.' : 'Введи код.';
 }
-}
-document.addEventListener('visibilitychange', () => {
-if (!document.hidden) commitSession();
-});
-window.addEventListener('focus', commitSession);
 function launchGta() {
 const btn = document.getElementById('playBtn');
-const pkg = getPkg();
-localStorage.setItem(S.launches, String(Number(localStorage.getItem(S.launches) || 0) + 1));
-localStorage.setItem(S.last, new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-sessionStart = Date.now();
-renderStats();
+const next = Number(localStorage.getItem('rgl_launches') || 0) + 1;
+localStorage.setItem('rgl_launches', String(next));
+renderMeta();
 btn.textContent = 'LAUNCHING...';
 btn.classList.add('busy');
-setTimeout(() => {
-btn.textContent = 'PLAY';
-btn.classList.remove('busy');
-}, 1800);
-if (window.AndroidBridge) {
-AndroidBridge.launchGame(pkg);
-}
+setTimeout(() => { btn.textContent = 'PLAY'; btn.classList.remove('busy'); }, 1500);
+if (window.AndroidBridge) AndroidBridge.launchGame(getPkg());
 }
 applyDim();
-renderStats();
-</script>
-</body>
-</html>
+renderMeta();
