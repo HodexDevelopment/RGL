@@ -14,20 +14,14 @@
   }
   .splash.hide { opacity: 0; pointer-events: none; }
   .splash-svg { width: 88px; height: 88px; overflow: visible; }
-  .trace-base {
-    fill: none; stroke: #4b4f58; stroke-width: 2.2;
-    stroke-linejoin: round; stroke-linecap: round;
-  }
+  .trace-base { fill: none; stroke: #4b4f58; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
   .trace-run {
     fill: none; stroke: #fff; stroke-width: 2.4;
     stroke-linejoin: round; stroke-linecap: round;
-    stroke-dasharray: 42 260;
+    stroke-dasharray: 28 110;
     animation: trace 1100ms linear infinite;
   }
-  @keyframes trace {
-    from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: -302; }
-  }
+  @keyframes trace { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -138; } }
 
   .topbar {
     position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 20;
@@ -39,12 +33,8 @@
   .r-logo { width: 28px; height: 28px; border-radius: 5px; object-fit: cover; display: block; }
   .ver { font-size: 9px; line-height: 1.2; color: #7e8187; display: none; }
   .ver.show { display: block; }
-
   .top-right { gap: 22px; }
-  .tab {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
-    color: rgba(255,255,255,0.75); text-shadow: 0 1px 4px rgba(0,0,0,0.45);
-  }
+  .tab { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: rgba(255,255,255,0.75); text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
   .tab.active { color: #fff; }
   .avatar {
     width: 24px; height: 24px; border-radius: 50%;
@@ -60,10 +50,7 @@
   }
   .profile-pop.open { display: flex; }
   .pop-head { padding: 12px; font-size: 11px; font-weight: 800; text-align: center; border-bottom: 1px solid #e6e6e8; letter-spacing: 0.6px; }
-  .pop-btn {
-    background: #fff; color: #1d1d1f; border: none; border-bottom: 1px solid #efefef;
-    padding: 11px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-align: center;
-  }
+  .pop-btn { background: #fff; color: #1d1d1f; border: none; border-bottom: 1px solid #efefef; padding: 11px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-align: center; }
   .pop-btn:last-child { border-bottom: none; }
   .pop-btn:active { background: #f2f2f4; }
 
@@ -78,39 +65,22 @@
   .sidebar.compact { width: 58px; }
   .sidebar.compact .hide-c { display: none; }
   .lib-title { margin: 12px 0 10px 16px; font-size: 11px; font-weight: 600; color: #cfcfcf; }
-  .lib-item {
-    position: relative; display: flex; align-items: center; gap: 9px;
-    padding: 6px 12px 6px 16px; font-size: 11px; font-weight: 700; color: #fff;
-  }
+  .lib-item { position: relative; display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 16px; font-size: 11px; font-weight: 700; color: #fff; }
   .lib-item::before { content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 4px; background: #f5a623; }
   .lib-item img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
-  .collapse-btn {
-    width: 22px; height: 20px; margin-left: 16px; border: 1px solid #555;
-    border-radius: 2px; color: #999; font-size: 10px;
-    display: flex; align-items: center; justify-content: center;
-  }
+  .collapse-btn { width: 22px; height: 20px; margin-left: 16px; border: 1px solid #555; border-radius: 2px; color: #999; font-size: 10px; display: flex; align-items: center; justify-content: center; }
 
-  .games-main {
-    flex: 1; position: relative; background: url('gtav_bg.png') center / cover no-repeat;
-    display: flex; align-items: center; gap: 26px; padding: 26px 0 0 28px; overflow: hidden;
-  }
+  .games-main { flex: 1; position: relative; background: url('gtav_bg.png') center / cover no-repeat; display: flex; align-items: center; gap: 26px; padding: 26px 0 0 28px; overflow: hidden; }
   .games-main.dim::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.48); }
   .hero { position: relative; z-index: 2; width: 162px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
   .game-logo { width: 142px; margin-bottom: 10px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
-  .play-btn {
-    width: 158px; height: 36px; border-radius: 4px;
-    background: linear-gradient(180deg, #fafafa 0%, #d8d8d8 100%);
-    color: #111; border: 1px solid #2b2b2b; font-size: 12px; font-weight: 800; letter-spacing: 0.7px;
-  }
+  .play-btn { width: 158px; height: 36px; border-radius: 4px; background: linear-gradient(180deg, #fafafa 0%, #d8d8d8 100%); color: #111; border: 1px solid #2b2b2b; font-size: 12px; font-weight: 800; letter-spacing: 0.7px; }
   .play-btn:active { transform: scale(0.97); }
   .play-btn.busy { background: #f5a623; }
 
   .news-strip { position: relative; z-index: 2; flex: 1; display: flex; gap: 14px; overflow-x: auto; padding: 8px 18px 8px 0; scrollbar-width: none; }
   .news-strip::-webkit-scrollbar { display: none; }
-  .news-card {
-    width: 152px; height: 196px; flex-shrink: 0; background: #000; padding: 6px;
-    display: flex; align-items: flex-start; box-shadow: 0 10px 24px rgba(0,0,0,0.45);
-  }
+  .news-card { width: 152px; height: 196px; flex-shrink: 0; background: #000; padding: 6px; display: flex; align-items: flex-start; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
   .news-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .news-card.wide img { height: auto; max-height: 100%; object-fit: contain; }
 
@@ -122,14 +92,24 @@
   .titles-drop { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; padding: 14px 24px; background: #111214; border-bottom: 1px solid #262628; font-size: 11px; color: #9a9da4; }
   .titles-drop.open { display: grid; }
   .titles-drop .owned { color: #fff; font-weight: 700; }
-  .store-body { flex: 1; padding: 16px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-  .store-banner { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #0a0a0c; border: 1px solid #262628; }
-  .store-banner h3 { font-size: 15px; margin-bottom: 4px; }
-  .store-banner p { font-size: 11px; color: #9a9da4; }
+  .store-body { flex: 1; padding: 14px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .store-banner {
+    position: relative; height: 152px; flex-shrink: 0;
+    background: #070709 url('store_rdr2.png') left center / 62% auto no-repeat;
+    border: 1px solid #262628; display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 44px; overflow: hidden;
+  }
+  .store-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,7,9,0) 28%, #070709 58%); }
+  .sale-badge { position: absolute; top: 0; right: 0; z-index: 2; background: #c81018; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.7px; padding: 5px 10px; }
+  .banner-logo { position: relative; z-index: 2; width: 210px; height: auto; mix-blend-mode: lighten; clip-path: inset(0 22% 0 0); }
+  .store-meta { text-align: center; padding: 2px 0 4px; }
+  .store-meta h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .store-meta p { font-size: 10px; color: #9a9da4; margin-bottom: 4px; }
+  .store-price { font-size: 11px; color: #fff; font-weight: 600; }
+  .store-price s { color: #7c7f86; margin-right: 6px; font-weight: 400; }
   .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .s-card { background: #0c0c0e; border: 1px solid #262628; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
-  .s-card b { font-size: 12px; }
-  .s-card span { font-size: 10px; color: #9a9da4; }
+  .s-card { position: relative; height: 112px; background: #0c0c0e; border: 1px solid #262628; overflow: hidden; }
+  .s-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .set-side { width: 176px; background: #18191c; border-right: 1px solid #262628; padding: 70px 0 14px; flex-shrink: 0; }
   .set-head { padding: 0 16px 12px; font-size: 12px; font-weight: 700; color: #fff; }
@@ -146,7 +126,6 @@
   .chk { width: 18px; height: 18px; border: 1px solid #666; background: transparent; flex-shrink: 0; position: relative; }
   .chk.on { border-color: #f5a623; }
   .chk.on::after { content: ''; position: absolute; inset: 3px; background: #f5a623; }
-
   .pill { border-radius: 999px; padding: 8px 18px; font-size: 10px; font-weight: 800; letter-spacing: 0.7px; border: 1px solid #44474e; background: transparent; color: #fff; flex-shrink: 0; }
   .pill.white { background: #fff; color: #111; border-color: #fff; }
   .pkg-in { width: 190px; background: #1a1b1e; border: 1px solid #3c3f46; border-radius: 3px; color: #fff; padding: 7px 9px; font-size: 11px; user-select: text; }
@@ -159,19 +138,21 @@
   .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
   .redeem-box { width: 100%; max-width: 540px; background: #18191c; border: 1px solid #2e3036; border-radius: 6px; overflow: hidden; display: flex; }
-  .redeem-art { width: 145px; flex-shrink: 0; background: linear-gradient(155deg, #f5a623 0%, #d93870 52%, #18191c 100%); }
+   .redeem-art { width: 145px; flex-shrink: 0; background: linear-gradient(155deg, #f5a623 0%, #d93870 52%, #18191c 100%); }
   .redeem-main { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
   .redeem-row { display: flex; gap: 10px; align-items: center; }
 </style>
-</head>
+ </head>
 <body>
   <div class="splash" id="splash">
     <svg class="splash-svg" viewBox="0 0 100 100">
-      <path id="rStar" class="trace-base" d="M18 76 L29 22 L56 22 C68 22 73 29 70 40 C68 48 61 52 53 53 L60 64 L66 52 L71 64 L84 64 L73 72 L77 85 L66 77 L55 85 L59 72 L45 55 L36 55 L32 76 Z" />
-      <path class="trace-run" d="M18 76 L29 22 L56 22 C68 22 73 29 70 40 C68 48 61 52 53 53 L60 64 L66 52 L71 64 L84 64 L73 72 L77 85 L66 77 L55 85 L59 72 L45 55 L36 55 L32 76 Z" />
+      <path class="trace-base" d="M18 74 L28 20 L55 20 C67 20 72 27 70 37 C68 45 62 49 53 50 L62 67 L49 67 L42 52 L35 52 L31 74 Z M37 42 L49 42 C54 42 57 39 58 35 C59 31 56 29 51 29 L40 29 Z" />
+      <polygon class="trace-base" points="69,50 73,62 86,62 76,70 80,83 69,75 58,83 62,70 52,62 65,62" />
+      <polygon class="trace-run" points="69,50 73,62 86,62 76,70 80,83 69,75 58,83 62,70 52,62 65,62" />
     </svg>
   </div>
-    <div class="topbar" id="topbar">
+
+  <div class="topbar" id="topbar">
     <div class="top-left">
       <img src="r_logo.png" class="r-logo" alt="R">
       <div class="ver" id="verText">v1.0<br>com.thegwchr.fuzzy</div>
@@ -236,17 +217,27 @@
       <div>Grand Theft Auto: Vice City</div>
     </div>
     <div class="store-body">
-      <div class="store-banner">
-        <div>
-          <h3>Grand Theft Auto V</h3>
-          <p>Установлен на устройстве как Android-порт. Покупок внутри оболочки нет.</p>
-        </div>
-        <button class="pill white" onclick="go('games')">OPEN</button>
+      <div class="store-banner" onclick="openInfo('Red Dead Redemption 2', 'Витрина RGL. На телефоне установлен только порт GTA V.')">
+        <div class="sale-badge">ON SALE</div>
+        <img src="store_rdr2_logo.png" class="banner-logo" alt="Red Dead Redemption 2">
       </div>
+
+      <div class="store-meta">
+        <h3>Red Dead Redemption 2</h3>
+        <p>An epic tale of life in America's unforgiving heartland.</p>
+        <div class="store-price"><s>₽2,499.00 - ₽3,999.00</s>₽1,999.00 - ₽2,399.00</div>
+      </div>
+
       <div class="store-grid">
-        <div class="s-card"><b>Story Mode</b><span>Открывается из меню порта</span></div>
-        <div class="s-card"><b>Online Hub</b><span>Зависит от сборки порта</span></div>
-        <div class="s-card"><b>Redeem Code</b><span>Только визуальная проверка</span></div>
+        <div class="s-card" onclick="openInfo('Shark Cash Cards', 'Витрина — в Android-порт GTA V валюта не начисляется.')">
+          <img src="store_shark.png" alt="Shark Cards">
+        </div>
+        <div class="s-card" onclick="openInfo('Gold Bars', 'Витрина Red Dead Online.')">
+          <img src="store_gold.png" alt="Gold Bars">
+        </div>
+        <div class="s-card" onclick="go('games')">
+          <img src="store_trilogy.png" alt="GTA">
+        </div>
       </div>
     </div>
   </div>
@@ -325,11 +316,11 @@
       </div>
     </div>
   </div>
-  <script>
+ <script>
   let scanMode = true;
   const getPkg = () => localStorage.getItem('rgl_pkg') || 'com.thegwchr.fuzzy';
 
-  setTimeout(() => document.getElementById('splash').classList.add('hide'), 850);
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), 2000);
 
   function go(name) {
     document.getElementById('profilePop').classList.remove('open');
